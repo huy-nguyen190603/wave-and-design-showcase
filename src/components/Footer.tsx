@@ -12,7 +12,7 @@ const Footer = () => {
         <Button 
           variant="ghost" 
           onClick={scrollToTop}
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground text-base px-6 py-3"
+          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground text-base px-6 py-3 h-11 md:h-10"
         >
           Back to top
           <ArrowUp className="w-5 h-5" />
