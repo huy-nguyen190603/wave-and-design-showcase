@@ -88,8 +88,8 @@ const WorkSection = () => {
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Case study deck: always visible on tablet/desktop (2/3), loads lazily when scrolled near */}
-                    <div className="hidden md:block lg:col-span-2">
+                    {/* Case study deck: always visible (2/3 on desktop), loads lazily when scrolled near */}
+                    <div className="lg:col-span-2">
                       <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", background: "#000" }}>
                         <iframe src={canvaEmbedUrl(project)} title={`${project.name} case study`} loading="lazy" allow="fullscreen" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
                       </div>
@@ -121,7 +121,7 @@ const WorkSection = () => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3">
-                        {/* Mobile: slides are unreadable at phone width, so open the deck full screen in Canva */}
+                        {/* Mobile: extra button to open the deck full screen in Canva */}
                         <Button asChild className={`md:hidden ${primaryButtonClass}`}>
                           <a href={canvaViewUrl(project)} target="_blank" rel="noopener noreferrer">View case study</a>
                         </Button>
