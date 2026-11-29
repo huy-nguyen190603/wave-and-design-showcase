@@ -71,9 +71,6 @@ const primaryButtonClass = "bg-primary text-primary-foreground rounded-full h-11
 const secondaryButtonClass = "rounded-full h-11 md:h-10 px-5 text-sm font-inter font-medium border-muted-foreground/20 hover:border-primary hover:bg-primary/5";
 
 const WorkSection = () => {
-  // Only one case study is open at a time.
-  const [openId, setOpenId] = useState<string | null>(null);
-
   return <section className="px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6">
@@ -81,19 +78,25 @@ const WorkSection = () => {
         </div>
 
         <div className="space-y-8">
-          {projects.map(project => {
-            const isOpen = openId === project.id;
-            const panelId = `case-study-${project.id}`;
-            return <Card key={project.id} className="project-card border border-border/10 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
-                <CardContent className="p-0">
-                  <div className="p-6 sm:p-8">
-                    {/* Project Header */}
-                    <div className="flex items-center gap-4 mb-6">
-                      <img src={project.logo} alt={`${project.name} logo`} className="w-12 h-12 object-contain" />
-                      <h3 className="text-xl md:text-2xl font-bold">{project.name}</h3>
+          {projects.map(project => <Card key={project.id} className="project-card border border-border/10 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
+              <CardContent className="p-0">
+                <div className="p-6 sm:p-8">
+                  {/* Project Header */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <img src={project.logo} alt={`${project.name} logo`} className="w-12 h-12 object-contain" />
+                    <h3 className="text-xl md:text-2xl font-bold">{project.name}</h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {/* Case study deck: always visible on tablet/desktop (2/3), loads lazily when scrolled near */}
+                    <div className="hidden md:block lg:col-span-2">
+                      <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", background: "#000" }}>
+                        <iframe src={canvaEmbedUrl(project)} title={`${project.name} case study`} loading="lazy" allow="fullscreen" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
+                      </div>
                     </div>
 
-                    <div className="space-y-6 max-w-3xl">
+                    {/* Project Info */}
+                    <div className="space-y-6">
                       <div className="space-y-2">
                         <div className="flex flex-wrap gap-x-2">
                           <span className="text-sm font-bold text-foreground">Type of Project:</span>
@@ -118,15 +121,10 @@ const WorkSection = () => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3">
-                        {/* Desktop/tablet: expand the deck inline */}
-                        <Button className={`hidden md:inline-flex ${primaryButtonClass}`} aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenId(isOpen ? null : project.id)}>
-                          {isOpen ? "Hide case study" : "View case study"}
-                        </Button>
-                        {/* Mobile: open the deck full screen in Canva */}
+                        {/* Mobile: slides are unreadable at phone width, so open the deck full screen in Canva */}
                         <Button asChild className={`md:hidden ${primaryButtonClass}`}>
                           <a href={canvaViewUrl(project)} target="_blank" rel="noopener noreferrer">View case study</a>
                         </Button>
-
                         <Button asChild variant="outline" className={secondaryButtonClass}>
                           <a href={project.secondaryLink.url} target="_blank" rel="noopener noreferrer">
                             {project.secondaryLink.icon && <img src={project.secondaryLink.icon} alt="" className="w-3 h-3 object-contain" />}
@@ -136,16 +134,9 @@ const WorkSection = () => {
                       </div>
                     </div>
                   </div>
-
-                  {/* Case study deck: only loaded once opened */}
-                  <div id={panelId} hidden={!isOpen} className={isOpen ? "hidden md:block px-6 sm:px-8 pb-8" : "hidden"}>
-                    {isOpen && <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", background: "#000" }}>
-                        <iframe src={canvaEmbedUrl(project)} title={`${project.name} case study`} loading="lazy" allow="fullscreen" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
-                      </div>}
-                  </div>
-                </CardContent>
-              </Card>;
-          })}
+                </div>
+              </CardContent>
+            </Card>)}
         </div>
       </div>
     </section>;
