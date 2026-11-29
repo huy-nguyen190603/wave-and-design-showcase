@@ -19,7 +19,7 @@ const HeroSection = () => {
         <div className="mt-6 sm:mt-8 lg:mt-10">
           <h1 className="font-inter font-bold tracking-tight text-[clamp(40px,6vw,72px)] leading-[1.1] text-left">
             <span className="block text-[#111111] [text-wrap:balance]">I design fintech products</span>
-            <span className="block text-[#8a8a8a] animate-pulse [text-wrap:balance]">{"with a psychologist's eye."}</span>
+            <span className="block text-[#111111] animate-pulse [text-wrap:balance]">{"with a psychologist's eye."}</span>
           </h1>
           <p className="mt-6 font-inter font-normal text-base md:text-xl leading-[1.5] max-w-[640px] text-[#555555]">
             {"I'm a product designer at auxmoney with a background in business psychology. I use data to find where users struggle, and conversations to understand why."}
