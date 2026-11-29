@@ -17,9 +17,6 @@ const HeroSection = () => {
       <div className="max-w-7xl mx-auto w-full">
         {/* Left-aligned Content */}
         <div className="mt-6 sm:mt-8 lg:mt-10">
-          <p className="font-inter font-medium text-sm md:text-base tracking-[0.02em] text-[#6b6b6b] mb-4">
-            Huy Nguyen · Product Designer at auxmoney
-          </p>
           <h1 className="font-inter font-bold tracking-tight text-[clamp(40px,6vw,72px)] leading-[1.1] text-left">
             <span className="block text-[#111111] [text-wrap:balance]">I design fintech products</span>
             <span className="block text-[#8a8a8a] animate-pulse [text-wrap:balance]">grounded in human behavior.</span>
