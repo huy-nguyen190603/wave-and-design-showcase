@@ -107,8 +107,8 @@ const WorkSection = () => {
                     <div className="flex flex-col gap-6">
                       <dl className="hidden md:grid gap-4">
                         {[
-                          ["Time", project.time],
                           ["Role", project.role],
+                          ["Time", project.time],
                         ].map(([label, value]) => (
                           <div key={label}>
                             <dt className={labelClass}>{label}</dt>
