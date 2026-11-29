@@ -80,7 +80,7 @@ const WorkSection = () => {
         <div className="space-y-8">
           {projects.map(project => <Card key={project.id} className="project-card border border-border/10 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
               <CardContent className="p-0">
-                <div className="p-6 sm:p-8">
+                <div className="p-0 sm:p-8">
                   {/* Project Header */}
                   <div className="flex items-center gap-4 mb-6">
                     <img src={project.logo} alt={`${project.name} logo`} className="w-12 h-12 object-contain" />
