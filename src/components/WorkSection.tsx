@@ -67,7 +67,6 @@ const projects: Project[] = [
 const canvaViewUrl = (p: Project) => `https://www.canva.com/design/${p.canvaDesignId}/${p.canvaShareToken}/view`;
 const canvaEmbedUrl = (p: Project) => `${canvaViewUrl(p)}?embed`;
 
-const primaryButtonClass = "bg-primary text-primary-foreground rounded-full h-11 md:h-10 px-6 sm:px-8 text-sm sm:text-base font-inter font-medium hover:opacity-90 transition-all duration-200 shadow-sm hover:shadow-md";
 const secondaryButtonClass = "rounded-full h-11 md:h-10 px-5 text-sm font-inter font-medium border-muted-foreground/20 hover:border-primary hover:bg-primary/5";
 
 const WorkSection = () => {
@@ -121,10 +120,6 @@ const WorkSection = () => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3">
-                        {/* Mobile: extra button to open the deck full screen in Canva */}
-                        <Button asChild className={`md:hidden ${primaryButtonClass}`}>
-                          <a href={canvaViewUrl(project)} target="_blank" rel="noopener noreferrer">View case study</a>
-                        </Button>
                         <Button asChild variant="outline" className={secondaryButtonClass}>
                           <a href={project.secondaryLink.url} target="_blank" rel="noopener noreferrer">
                             {project.secondaryLink.icon && <img src={project.secondaryLink.icon} alt="" className="w-3 h-3 object-contain" />}
