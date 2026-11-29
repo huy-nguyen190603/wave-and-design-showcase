@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import SlideViewer from "@/components/SlideViewer";
+import { ArrowUpRight } from "lucide-react";
 
 /**
  * One entry per project card, rendered top to bottom.
@@ -13,8 +14,9 @@ type Project = {
   type: string;
   time: string;
   role: string;
-  keyResult: string;
   description: string;
+  /** Optional press/award links, shown under the description */
+  featured?: { title: string; source: string; url: string }[];
   /**
    * Case-study deck as slide images: /public/case-studies/<id>/01.webp, 02.webp, …
    * To update a deck: export it from Canva as PDF, render each page to a 1920×1080
@@ -40,7 +42,6 @@ const projects: Project[] = [
     type: "B2B Product Design (Startup)",
     time: "Feb 2024 – Nov 2025",
     role: "Product Designer (Zero-to-One)",
-    keyResult: "Idea to launch · team grew 1 → 8 · 3 pilot customers",
     description: "Helped B2B companies show their product's value in concrete numbers, so their sales teams could prove ROI to clients.",
     deck: { folder: "/case-studies/impady", slides: 14 },
     secondaryLink: {
@@ -56,8 +57,19 @@ const projects: Project[] = [
     type: "Award-winning UX Case Study",
     time: "~6 months",
     role: "Solo Designer",
-    keyResult: "EUt+ Incubation Program winner · featured in Frankfurter Rundschau",
     description: "A mobile solution for booking doctor appointments without phone calls — designed to reduce language and scheduling barriers in healthcare access.",
+    featured: [
+      {
+        title: "European fireworks of ideas",
+        source: "impact.h-da.de",
+        url: "https://impact.h-da.de/en/incubation-program",
+      },
+      {
+        title: "Europäische Uni als Fernziel",
+        source: "Frankfurter Rundschau",
+        url: "https://www.fr.de/rhein-main/darmstadt/europaeische-uni-als-fernziel-der-hochschule-darmstadt-93773945.html",
+      },
+    ],
     deck: { folder: "/case-studies/snapcare", slides: 13 },
     secondaryLink: {
       label: "Open prototype in Figma",
@@ -66,6 +78,8 @@ const projects: Project[] = [
     },
   },
 ];
+
+const labelClass = "text-xs font-medium uppercase tracking-wide text-muted-foreground";
 
 const secondaryButtonClass = "rounded-full h-11 md:h-10 px-5 text-sm font-inter font-medium border-muted-foreground/20 hover:border-primary hover:bg-primary/5";
 
@@ -86,36 +100,50 @@ const WorkSection = () => {
                     <h3 className="text-xl md:text-2xl font-bold">{project.name}</h3>
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-8">
                     {/* Case study deck: always visible (2/3 on desktop); tap right half = next, left half = back */}
                     <div className="lg:col-span-2">
                       <SlideViewer name={project.name} folder={project.deck.folder} slides={project.deck.slides} />
                     </div>
 
-                    {/* Project Info */}
-                    <div className="space-y-6">
-                      <div className="space-y-2">
-                        <div className="flex flex-wrap gap-x-2">
-                          <span className="text-sm font-bold text-foreground">Type of Project:</span>
-                          <span className="text-sm">{project.type}</span>
-                        </div>
-                        <div className="flex flex-wrap gap-x-2">
-                          <span className="text-sm font-bold text-foreground">Time:</span>
-                          <span className="text-sm">{project.time}</span>
-                        </div>
-                        <div className="flex flex-wrap gap-x-2">
-                          <span className="text-sm font-bold text-foreground">Role:</span>
-                          <span className="text-sm">{project.role}</span>
-                        </div>
-                        <p className="pt-2 text-base font-bold text-[#111111]">
-                          <span className="sr-only">Key result: </span>{project.keyResult}
-                        </p>
+                    {/* Project Info: on phones only the link button shows, the rest from tablet up */}
+                    <div className="flex flex-col gap-6">
+                      <dl className="hidden md:grid gap-4">
+                        {[
+                          ["Type of project", project.type],
+                          ["Time", project.time],
+                          ["Role", project.role],
+                        ].map(([label, value]) => (
+                          <div key={label}>
+                            <dt className={labelClass}>{label}</dt>
+                            <dd className="mt-1 text-sm text-[#111111]">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      <div className="hidden md:block">
+                        <p className={labelClass}>Description</p>
+                        <p className="mt-1 text-sm leading-relaxed text-[#111111]">{project.description}</p>
                       </div>
 
-                      <div>
-                        <p className="text-sm font-bold text-foreground mb-3">Description</p>
-                        <p className="text-sm leading-relaxed">{project.description}</p>
-                      </div>
+                      {project.featured && (
+                        <div className="hidden md:block">
+                          <p className={labelClass}>Featured in</p>
+                          <ul className="mt-2 space-y-2">
+                            {project.featured.map((f) => (
+                              <li key={f.url}>
+                                <a href={f.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-lg border border-border/60 px-3 py-2.5 hover:border-primary transition-colors">
+                                  <span>
+                                    <span className="block text-sm font-medium text-[#111111]">{f.title}</span>
+                                    <span className="block text-xs text-muted-foreground">{f.source}</span>
+                                  </span>
+                                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
                       <div className="flex flex-wrap items-center gap-3">
                         <Button asChild variant="outline" className={secondaryButtonClass}>
