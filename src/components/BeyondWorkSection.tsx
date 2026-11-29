@@ -11,7 +11,7 @@ const BeyondWorkSection = () => {
     {
       id: 2,
       title: "create perfumes",
-      description: "Perfumery is all about emotion, memory just like UX. Each layer of scent tells a story, and that's what I love: designing experiences people can not just see, but also feel.",
+      description: "Perfumery is all about emotion and memory, just like UX. Each layer of scent tells a story, and that's what I love: designing experiences people don't just see, but also feel.",
       videoUrl: "https://youtu.be/4rmHk-LHLhM"
     }
   ];
