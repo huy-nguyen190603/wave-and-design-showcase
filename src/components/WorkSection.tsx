@@ -67,18 +67,6 @@ const WorkSection = () => {
     coverImage: "/lovable-uploads/a6888a24-b0ad-4dd1-84c4-0121ebf7593b.png",
     link: "#",
     canvaLink: "https://www.canva.com/design/DAGm1_9HqFo/ZygNDfO1hx8-siJN3PmgKA/edit?utm_content=DAGm1_9HqFo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
-  }, {
-    id: 3,
-    title: "Psychological Refractory Period",
-    subtitle: "Cognitive Research Study",
-    type: "Empirical Research Project",
-    duration: "~4 months",
-    role: "Member in a team of 3",
-    description: "A lab-based cognitive study exploring the Psychological Refractory Period — how people process two tasks in rapid succession using ANOVA and correlation.",
-    skills: ["Research Design & Hypothesis Testing", "Experimental Setup (E-Prime)", "Quantitative Analysis (SPSS)", "Data Visualization"],
-    coverImage: "/lovable-uploads/979b96d0-162d-4ca8-a3f8-09c56658df2c.png",
-    link: "#",
-    canvaLink: "https://www.canva.com/design/DAGths7jopE/BmKMiqVTFU8B63FBnuTlxg/edit?utm_content=DAGths7jopE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
   }];
   return <section className="px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
@@ -93,7 +81,7 @@ const WorkSection = () => {
                   <div className="p-8">
                     {/* Project Header */}
                     <div className="flex items-center gap-4 mb-6">
-                        <img src={project.id === 1 ? "/lovable-uploads/c2fae0fe-edf1-4926-9d19-dfae57c51058.png" : project.id === 2 ? "/lovable-uploads/8cb4848f-0c98-4459-b0f7-7d8a31f53de8.png" : "/lovable-uploads/a9e6f34f-f8d5-499f-9d5c-a9ce4c4624be.png"} alt={`${project.title} logo`} className="w-12 h-12 object-contain" />
+                        <img src={project.id === 1 ? "/lovable-uploads/c2fae0fe-edf1-4926-9d19-dfae57c51058.png" : "/lovable-uploads/8cb4848f-0c98-4459-b0f7-7d8a31f53de8.png"} alt={`${project.title} logo`} className="w-12 h-12 object-contain" />
                       <h3 className="text-xl md:text-2xl font-bold">{project.title}</h3>
                     </div>
                   
@@ -180,20 +168,10 @@ const WorkSection = () => {
                         {/* CTA Buttons - Non-SNAPCARE only */}
                         {project.id !== 2 && <div className="pt-4 flex justify-end">
                             <Button className="text-xs flex items-center gap-2 hover:opacity-90 transition-opacity py-2 px-4 rounded-full bg-primary text-primary-foreground" onClick={() => {
-                        if (project.id === 1) {
-                          window.open('https://impady.com/', '_blank');
-                        } else {
-                          // Research paper link for project 3
-                          window.open('https://drive.google.com/file/d/1tgjnc7DH90MWXm68jvu2MOlsdklpf5-Z/view?usp=drive_link', '_blank');
-                        }
+                        window.open('https://impady.com/', '_blank');
                       }}>
-                              {project.id === 1 ? <>
-                                  <img src="/lovable-uploads/c2fae0fe-edf1-4926-9d19-dfae57c51058.png" alt="IMPADY logo" className="w-3 h-3 object-contain" />
-                                  Open IMPADY.com
-                                </> : <>
-                                  <FileText className="w-3 h-3" />
-                                  Open Research Paper
-                                </>}
+                              <img src="/lovable-uploads/c2fae0fe-edf1-4926-9d19-dfae57c51058.png" alt="IMPADY logo" className="w-3 h-3 object-contain" />
+                              Open IMPADY.com
                             </Button>
                           </div>}
                     </div>
