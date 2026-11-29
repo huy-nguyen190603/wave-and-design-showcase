@@ -30,7 +30,7 @@ const HeroSection = () => {
 
           <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <Button
-              className="bg-primary text-primary-foreground rounded-full px-6 sm:px-8 lg:px-10 py-3 sm:py-4 text-sm sm:text-base font-inter font-medium hover:opacity-90 transition-all duration-200 shadow-sm hover:shadow-md w-full sm:w-auto"
+              className="h-11 md:h-10 bg-primary text-primary-foreground rounded-full px-6 sm:px-8 lg:px-10 py-3 sm:py-4 text-sm sm:text-base font-inter font-medium hover:opacity-90 transition-all duration-200 shadow-sm hover:shadow-md w-full sm:w-auto"
               onClick={copyEmail}
             >
               Write me an email
@@ -39,20 +39,24 @@ const HeroSection = () => {
             {/* Social Icons */}
             <div className="flex items-center gap-3">
               <Button
+                asChild
                 variant="outline"
                 size="icon"
-                className="rounded-full w-10 h-10 border-muted-foreground/20 hover:border-primary hover:bg-primary/5"
-                onClick={() => window.open('https://www.linkedin.com/in/huy-bao-nguyen/', '_blank')}
+                className="rounded-full w-11 h-11 md:w-10 md:h-10 border-muted-foreground/20 hover:border-primary hover:bg-primary/5"
               >
-                <Linkedin className="w-4 h-4" />
+                <a href="https://www.linkedin.com/in/huy-bao-nguyen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
+                </a>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 size="icon"
-                className="rounded-full w-10 h-10 border-muted-foreground/20 hover:border-primary hover:bg-primary/5"
-                onClick={() => window.open('https://drive.google.com/file/d/1PGcZcun864ewZrESfM49jZ9CDqsoTxGk/view?usp=sharing', '_blank')}
+                className="rounded-full w-11 h-11 md:w-10 md:h-10 border-muted-foreground/20 hover:border-primary hover:bg-primary/5"
               >
-                <FileText className="w-4 h-4" />
+                <a href="https://drive.google.com/file/d/1PGcZcun864ewZrESfM49jZ9CDqsoTxGk/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Download CV">
+                  <FileText className="w-4 h-4" aria-hidden="true" />
+                </a>
               </Button>
             </div>
           </div>
