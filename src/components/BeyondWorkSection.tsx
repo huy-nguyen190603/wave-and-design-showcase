@@ -6,20 +6,17 @@ const BeyondWorkSection = () => {
       id: 1,
       title: "organize events",
       description: "Planning events has taught me how to stay calm in chaos, adapt quickly, and always think about the person on the other end.",
-      videoUrl: "https://youtu.be/qKqNrn1Btto"
+      gif: "/beyond/organize-events.gif",
+      alt: "Group photo of the participants at a conference I organized"
     },
     {
       id: 2,
       title: "create perfumes",
       description: "Perfumery is all about emotion and memory, just like UX. Each layer of scent tells a story, and that's what I love: designing experiences people don't just see, but also feel.",
-      videoUrl: "https://youtu.be/4rmHk-LHLhM"
+      gif: "/beyond/create-perfumes.gif",
+      alt: "Me blending a perfume at my desk"
     }
   ];
-
-  const getEmbedUrl = (youtubeUrl: string) => {
-    const videoId = youtubeUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/)?.[1];
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : youtubeUrl;
-  };
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6">
@@ -35,14 +32,14 @@ const BeyondWorkSection = () => {
               <div className="space-y-3">
                 <h3 className="text-xl font-medium text-center">{project.title}</h3>
                 
-                {/* Video Element */}
+                {/* Looping GIF (no video player controls) */}
                 <div className="w-full bg-white rounded-2xl overflow-hidden shadow-sm border border-border/10 max-w-md mx-auto" style={{ aspectRatio: '16/9' }}>
-                  <iframe
-                    src={`${getEmbedUrl(project.videoUrl)}?autoplay=1&loop=1&mute=1&controls=0&showinfo=0&rel=0&modestbranding=1&playlist=${project.videoUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/)?.[1]}&playsinline=1&iv_load_policy=3&fs=0&disablekb=1&start=0&end=0`}
-                    className="w-full h-full"
-                    title={project.title}
-                    allow="autoplay; encrypted-media"
-                    style={{ pointerEvents: 'none' }}
+                  <img
+                    src={project.gif}
+                    alt={project.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 
