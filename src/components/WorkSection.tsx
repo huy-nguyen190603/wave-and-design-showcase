@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import SlideViewer from "@/components/SlideViewer";
 
 /**
  * One entry per project card, rendered top to bottom.
@@ -15,10 +15,15 @@ type Project = {
   role: string;
   keyResult: string;
   description: string;
-  /** Canva design ID, e.g. "DAHcTieeaS0" */
-  canvaDesignId: string;
-  /** Token from the deck's Canva share link (canva.com/design/<id>/<token>/...). Needed so the deck opens without a Canva login. */
-  canvaShareToken: string;
+  /**
+   * Case-study deck as slide images: /public/case-studies/<id>/01.webp, 02.webp, …
+   * To update a deck: export it from Canva as PDF, render each page to a 1920×1080
+   * WebP with that numbering, and set the slide count here.
+   */
+  deck: {
+    folder: string;
+    slides: number;
+  };
   secondaryLink: {
     label: string;
     url: string;
@@ -37,8 +42,7 @@ const projects: Project[] = [
     role: "Product Designer (Zero-to-One)",
     keyResult: "Idea to launch · team grew 1 → 8 · 3 pilot customers",
     description: "Helped B2B companies show their product's value in concrete numbers, so their sales teams could prove ROI to clients.",
-    canvaDesignId: "DAHcTieeaS0",
-    canvaShareToken: "LAnHf2liyBOZpLl2fXovqw",
+    deck: { folder: "/case-studies/impady", slides: 14 },
     secondaryLink: {
       label: "Visit IMPADY.com",
       url: "https://impady.com/",
@@ -54,8 +58,7 @@ const projects: Project[] = [
     role: "Solo Designer",
     keyResult: "EUt+ Incubation Program winner · featured in Frankfurter Rundschau",
     description: "A mobile solution for booking doctor appointments without phone calls — designed to reduce language and scheduling barriers in healthcare access.",
-    canvaDesignId: "DAHcTi1lSz4",
-    canvaShareToken: "bG6HvZev847N60pBVnYR_g",
+    deck: { folder: "/case-studies/snapcare", slides: 13 },
     secondaryLink: {
       label: "Open prototype in Figma",
       url: "https://www.figma.com/proto/e71vytYcbY7rb760X9rvhU/Snapcare--Official-?page-id=0%3A1&node-id=439-5329&p=f&viewport=66%2C109%2C0.02&t=47iQjjNmlWttO80u-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=437%3A4608&show-proto-sidebar=1",
@@ -63,9 +66,6 @@ const projects: Project[] = [
     },
   },
 ];
-
-const canvaViewUrl = (p: Project) => `https://www.canva.com/design/${p.canvaDesignId}/${p.canvaShareToken}/view`;
-const canvaEmbedUrl = (p: Project) => `${canvaViewUrl(p)}?embed`;
 
 const secondaryButtonClass = "rounded-full h-11 md:h-10 px-5 text-sm font-inter font-medium border-muted-foreground/20 hover:border-primary hover:bg-primary/5";
 
@@ -87,11 +87,9 @@ const WorkSection = () => {
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Case study deck: always visible (2/3 on desktop), loads lazily when scrolled near */}
+                    {/* Case study deck: always visible (2/3 on desktop); tap right half = next, left half = back */}
                     <div className="lg:col-span-2">
-                      <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", background: "#000" }}>
-                        <iframe src={canvaEmbedUrl(project)} title={`${project.name} case study`} loading="lazy" allow="fullscreen" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
-                      </div>
+                      <SlideViewer name={project.name} folder={project.deck.folder} slides={project.deck.slides} />
                     </div>
 
                     {/* Project Info */}
