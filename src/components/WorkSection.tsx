@@ -11,7 +11,6 @@ type Project = {
   id: string;
   name: string;
   logo: string;
-  type: string;
   time: string;
   role: string;
   description: string;
@@ -39,9 +38,8 @@ const projects: Project[] = [
     id: "impady",
     name: "IMPADY",
     logo: "/lovable-uploads/c2fae0fe-edf1-4926-9d19-dfae57c51058.png",
-    type: "B2B Product Design (Startup)",
     time: "Feb 2024 – Nov 2025",
-    role: "Product Designer (Zero-to-One)",
+    role: "Product Designer (Zero-to-One), B2B startup",
     description: "Helped B2B companies show their product's value in concrete numbers, so their sales teams could prove ROI to clients.",
     deck: { folder: "/case-studies/impady", slides: 14 },
     secondaryLink: {
@@ -54,9 +52,8 @@ const projects: Project[] = [
     id: "snapcare",
     name: "SNAPCARE",
     logo: "/lovable-uploads/8cb4848f-0c98-4459-b0f7-7d8a31f53de8.png",
-    type: "Award-winning UX Case Study",
     time: "~6 months",
-    role: "Solo Designer",
+    role: "Solo Designer, award-winning UX case study",
     description: "A mobile solution for booking doctor appointments without phone calls — designed to reduce language and scheduling barriers in healthcare access.",
     featured: [
       {
@@ -79,7 +76,7 @@ const projects: Project[] = [
   },
 ];
 
-const labelClass = "text-xs font-medium uppercase tracking-wide text-muted-foreground";
+const labelClass = "text-sm font-bold text-[#111111]";
 
 const secondaryButtonClass = "rounded-full h-11 md:h-10 px-5 text-sm font-inter font-medium border-muted-foreground/20 hover:border-primary hover:bg-primary/5";
 
@@ -100,7 +97,7 @@ const WorkSection = () => {
                     <h3 className="text-xl md:text-2xl font-bold">{project.name}</h3>
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Case study deck: always visible (2/3 on desktop); tap right half = next, left half = back */}
                     <div className="lg:col-span-2">
                       <SlideViewer name={project.name} folder={project.deck.folder} slides={project.deck.slides} />
@@ -110,7 +107,6 @@ const WorkSection = () => {
                     <div className="flex flex-col gap-6">
                       <dl className="hidden md:grid gap-4">
                         {[
-                          ["Type of project", project.type],
                           ["Time", project.time],
                           ["Role", project.role],
                         ].map(([label, value]) => (
@@ -145,7 +141,7 @@ const WorkSection = () => {
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
                         <Button asChild variant="outline" className={secondaryButtonClass}>
                           <a href={project.secondaryLink.url} target="_blank" rel="noopener noreferrer">
                             {project.secondaryLink.icon && <img src={project.secondaryLink.icon} alt="" className="w-3 h-3 object-contain" />}
