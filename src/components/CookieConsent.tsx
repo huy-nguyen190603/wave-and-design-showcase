@@ -33,7 +33,8 @@ const CookieConsent = () => {
       <div className="bg-card border border-border rounded-lg shadow-lg p-4 space-y-3">
         <button
           onClick={handleClose}
-          className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Close cookie banner"
+          className="absolute top-0 right-0 flex items-center justify-center w-11 h-11 md:w-8 md:h-8 text-muted-foreground hover:text-foreground transition-colors"
         >
           <X size={14} />
         </button>
@@ -52,14 +53,14 @@ const CookieConsent = () => {
             onClick={handleDecline}
             variant="outline"
             size="sm"
-            className="flex-1 text-xs font-medium h-7"
+            className="flex-1 text-xs font-medium h-11 md:h-7"
           >
             Decline
           </Button>
           <Button
             onClick={handleAccept}
             size="sm"
-            className="flex-1 text-xs font-medium h-7"
+            className="flex-1 text-xs font-medium h-11 md:h-7"
           >
             Accept
           </Button>
